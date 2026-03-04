@@ -945,14 +945,14 @@
       padding: 16px;
     }
 
-    /* ----- ADMIN DASHBOARD (modern, clean) ----- */
+    /* ----- ADMIN DASHBOARD (modern, clean with weather/time) ----- */
     .admwrap {
       display: flex;
       min-height: calc(100vh - 80px);
       background: var(--bg-cream);
     }
     .admsidebar {
-      width: 260px;
+      width: 280px;
       background: var(--ink);
       padding: 2rem 1rem;
       flex-shrink: 0;
@@ -961,7 +961,79 @@
       height: calc(100vh - 80px);
       overflow-y: auto;
       border-right: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
     }
+    
+    /* Weather and time widget in sidebar */
+    .sidebar-widget {
+      background: rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    
+    .weather-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    
+    .weather-temp {
+      font-size: 2.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .weather-temp i {
+      font-size: 1.8rem;
+      color: var(--accent-glow);
+    }
+    
+    .weather-desc {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+    
+    .time-row i {
+      color: var(--accent-glow);
+      width: 24px;
+    }
+    
+    .date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    
+    .lang-currency {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    
     .adm-stitle {
       font-size: 0.7rem;
       text-transform: uppercase;
@@ -1113,6 +1185,7 @@
       font-size: 0.7rem;
       font-weight: 700;
       border: none;
+      cursor: pointer;
     }
     .st-new { background: #fef3c7; color: #b45309; }
     .st-follow { background: #dbeafe; color: #1e4fd9; }
@@ -1159,7 +1232,7 @@
       <div class="logo-mark">N</div>
       <div>
         <span class="logo-text">Nest<span>Near</span></span>
-        <small class="logo-sub">Moshi · Dudulgaon · Charoli</small>
+        <small class="logo-sub">MOSHI · DUDULGAON · CHAROLI</small>
       </div>
     </div>
     <div class="nav-mid">
@@ -1183,7 +1256,7 @@
     <div class="hero">
       <div>
         <div class="hero-tag"><i class="fas fa-crown"></i> premium real estate</div>
-        <h1>Find your <em>dream</em><br>property with <em>ROI</em><br>near Pune</h1>
+        <h1>Find your <em>dream</em><br>property</h1>
         <p class="hero-desc">Explore handpicked flats, commercial shops & open plots in Moshi, Dudulgaon, Charoli. Every listing verified, with owner contact & investment analysis.</p>
         <div class="vpills" id="vpills">
           <div class="vpill on" data-v="All" onclick="pickV(this)"><i class="fas fa-map"></i> All villages</div>
@@ -1263,7 +1336,7 @@
     <div class="inq-wrap">
       <div class="inq-hd"><h2>Post your requirement</h2><p>We will handpick properties matching your needs.</p></div>
       <div class="fcard">
-        <div class="errmsg" id="inqErr" style="display:none;"></div>
+        <div class="errmsg" id="inqErr" style="display:none; background:#fee2e2; padding:1rem; border-radius:16px; margin-bottom:1.5rem;"></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
           <div class="fg"><label><i class="fas fa-user"></i> Full name *</label><input id="iNm" placeholder="Your name"></div>
           <div class="fg"><label><i class="fas fa-mobile-alt"></i> Mobile *</label><input id="iMob" maxlength="10" placeholder="10-digit"></div>
@@ -1289,7 +1362,7 @@
       <div class="adm-login-card">
         <div style="font-size:3rem; margin-bottom:1rem;">🔒</div>
         <h2>Admin portal</h2>
-        <div class="errmsg" id="lErr" style="display:none;">Invalid credentials</div>
+        <div class="errmsg" id="lErr" style="display:none; background:#fee2e2; padding:0.8rem; border-radius:12px; margin-bottom:1rem;">Invalid credentials</div>
         <div class="fg"><label>Username</label><input id="lUsr" value="admin"></div>
         <div class="fg"><label>Password</label><input id="lPwd" type="password" value="123456"></div>
         <button class="btn btn-dk" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Sign in</button>
@@ -1302,15 +1375,38 @@
   <div class="page" id="page-admin">
     <div class="admwrap">
       <aside class="admsidebar">
+        <!-- Weather and time widget -->
+        <div class="sidebar-widget">
+          <div class="weather-row">
+            <span class="weather-temp"><i class="fas fa-sun"></i> 22°C</span>
+            <span class="weather-desc">Clear</span>
+          </div>
+          <div class="time-row">
+            <span><i class="fas fa-globe"></i> ENG</span>
+            <span><i class="fas fa-flag"></i> IN</span>
+          </div>
+          <div class="time-row">
+            <i class="far fa-clock"></i>
+            <span id="currentTime">02:05 AM</span>
+          </div>
+          <div class="date-row">
+            <i class="far fa-calendar-alt"></i>
+            <span id="currentDate">05-03-2026</span>
+          </div>
+          <div class="lang-currency">
+            <span>🇺🇸 ENG</span>
+            <span>₹ INR</span>
+          </div>
+        </div>
+        
         <div class="adm-stitle">Dashboard</div>
         <button class="adm-item on" id="ai-ov" onclick="asc('ov')"><i class="fas fa-chart-pie"></i> Overview</button>
         <button class="adm-item" id="ai-add" onclick="asc('add')"><i class="fas fa-plus-circle"></i> Add Property</button>
         <div class="adm-stitle">Manage</div>
         <button class="adm-item" id="ai-lst" onclick="asc('lst')"><i class="fas fa-list"></i> Listings</button>
         <button class="adm-item" id="ai-cst" onclick="asc('cst')"><i class="fas fa-users"></i> Inquiries</button>
-        <div style="padding-top:3rem;">
-          <button class="adm-item" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
-        </div>
+        <div style="flex-grow:1;"></div>
+        <button class="adm-item" onclick="doLogout()" style="margin-top:auto;"><i class="fas fa-sign-out-alt"></i> Logout</button>
       </aside>
       <main class="admmain">
         <!-- overview -->
@@ -1328,11 +1424,60 @@
           </div>
         </div>
         <!-- add property -->
-        <div id="as-add" style="display:none;">...</div>
+        <div id="as-add" style="display:none;">
+          <div class="admtbar"><h2>Add New Property</h2></div>
+          <div class="adm-content">
+            <div class="fcard" style="max-width:800px;">
+              <h3>Property Details</h3>
+              <div class="type-sel" style="display:flex; gap:10px; margin:1.5rem 0;">
+                <button class="tsel sf" id="ts-flat" onclick="selT('flat')">🏢 Flat</button>
+                <button class="tsel" id="ts-shop" onclick="selT('shop')">🏪 Shop</button>
+                <button class="tsel" id="ts-land" onclick="selT('land')">🌿 Open Land</button>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="fg"><label>Society Name *</label><input id="aS" placeholder="e.g. Sai Residency"></div>
+                <div class="fg"><label>Village *</label><select id="aV"><option value="">Select</option><option>Moshi</option><option>Dudulgaon</option><option>Charoli</option></select></div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="fg"><label>Area (sq.ft) *</label><input id="aA" type="number" placeholder="e.g. 750"></div>
+                <div class="fg" id="snGrp"><label>Shop Name</label><input id="aSN" placeholder="e.g. Sunrise Medical"></div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="fg"><label>Sale Price (₹) *</label><input id="aPr" type="number" placeholder="e.g. 5200000"></div>
+                <div class="fg"><label>Expected Annual Rental (₹)</label><input id="aRY" type="number" placeholder="e.g. 144000"></div>
+              </div>
+              <div class="sdiv" style="display:flex; align-items:center; gap:12px; margin:1.5rem 0;"><span style="color:var(--muted);">Owner / Contact</span></div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="fg"><label>Contact Name *</label><input id="aCt" placeholder="Owner name"></div>
+                <div class="fg"><label>Mobile Number</label><input id="aMb" placeholder="10-digit"></div>
+              </div>
+              <div class="fg"><label>Notes / Description</label><textarea id="aNt" rows="2" placeholder="Additional details..."></textarea></div>
+              <button class="btn btn-am" style="width:100%; padding:14px;" onclick="addProp()">Publish Property →</button>
+            </div>
+          </div>
+        </div>
         <!-- listings -->
-        <div id="as-lst" style="display:none;">...</div>
-        <!-- customers -->
-        <div id="as-cst" style="display:none;">...</div>
+        <div id="as-lst" style="display:none;">
+          <div class="admtbar"><h2>All Listings</h2><span class="cnt-badge" id="lstCnt">0 properties</span></div>
+          <div class="adm-content">
+            <div class="tcard">
+              <table><thead><tr><th>Society</th><th>Type</th><th>Village</th><th>Area</th><th>Price</th><th>ROI</th><th>Owner</th><th>Action</th></tr></thead><tbody id="lst-tb"></tbody></table>
+            </div>
+          </div>
+        </div>
+        <!-- customers (inquiries) -->
+        <div id="as-cst" style="display:none;">
+          <div class="admtbar"><h2>Buyer Inquiries</h2><span class="cnt-badge" id="cstCnt">0 inquiries</span></div>
+          <div class="adm-content">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:1.5rem;">
+              <select class="fsel" id="cstFVil" onchange="renderCstTb()"><option value="">All Villages</option><option>Moshi</option><option>Dudulgaon</option><option>Charoli</option><option>Any</option></select>
+              <select class="fsel" id="cstFTyp" onchange="renderCstTb()"><option value="">All Types</option><option>Flat</option><option>Shop</option><option>Open Land</option></select>
+              <select class="fsel" id="cstFSts" onchange="renderCstTb()"><option value="">All Statuses</option><option>New</option><option>Follow-up</option><option>Closed</option></select>
+              <input class="finp" id="cstFSrc" placeholder="Search name, mobile..." oninput="renderCstTb()" style="flex:1;">
+            </div>
+            <div id="cst-cards" class="cust-grid"></div>
+          </div>
+        </div>
       </main>
     </div>
   </div>
@@ -1345,20 +1490,73 @@
       land: ['https://images.pexels.com/photos/440731/pexels-photo-440731.jpeg?auto=compress&cs=tinysrgb&w=800','https://images.pexels.com/photos/1006293/pexels-photo-1006293.jpeg?auto=compress&cs=tinysrgb&w=800','https://images.pexels.com/photos/96715/pexels-photo-96715.jpeg?auto=compress&cs=tinysrgb&w=800','https://images.pexels.com/photos/235725/pexels-photo-235725.jpeg?auto=compress&cs=tinysrgb&w=800','https://images.pexels.com/photos/462024/pexels-photo-462024.jpeg?auto=compress&cs=tinysrgb&w=800']
     };
     const getPropImg = (type, id) => { const arr = IMAGES[type] || IMAGES.flat; return arr[(id-1) % arr.length]; };
-    const props = [ {id:1,type:'flat',society:'Sai Residency',village:'Moshi',area:850,shopName:'',price:5200000,ry:432000,contact:'Rajesh Patil',mobile:'9876543210',notes:'2BHK, 2nd floor, covered parking',date:'2024-11-10'}, {id:2,type:'flat',society:'Ganesh Heights',village:'Moshi',area:650,shopName:'',price:3800000,ry:288000,contact:'Suresh Kale',mobile:'9765432109',notes:'1BHK, near market',date:'2024-12-01'}, {id:3,type:'flat',society:'Om Sai Park',village:'Moshi',area:1100,shopName:'',price:7500000,ry:600000,contact:'Priya Sharma',mobile:'9654321098',notes:'3BHK terrace',date:'2025-01-05'}, {id:4,type:'flat',society:'Shubham Towers',village:'Moshi',area:720,shopName:'',price:4500000,ry:360000,contact:'Amit Deshpande',mobile:'9543218760',notes:'2BHK near highway',date:'2025-02-12'}, {id:5,type:'shop',society:'Moshi Commercial Hub',village:'Moshi',area:400,shopName:'Corner Unit',price:8500000,ry:840000,contact:'Mohan Desai',mobile:'9543210987',notes:'Corner shop',date:'2024-10-20'}, {id:6,type:'shop',society:'Shree Complex',village:'Moshi',area:250,shopName:'Main Road Unit',price:5200000,ry:504000,contact:'Sanjay Yadav',mobile:'9432109876',notes:'Ground floor',date:'2024-11-15'}, {id:7,type:'shop',society:'New Market Plaza',village:'Moshi',area:600,shopName:'Medical Zone',price:12000000,ry:1200000,contact:'Kavita Joshi',mobile:'9321098765',notes:'Near hospital',date:'2025-01-22'}, {id:8,type:'land',society:'',village:'Moshi',area:2400,shopName:'',price:3600000,ry:240000,contact:'Anil Naik',mobile:'9210987654',notes:'NA plot',date:'2024-09-10'}, {id:9,type:'land',society:'',village:'Moshi',area:4800,shopName:'',price:7200000,ry:480000,contact:'Deepak More',mobile:'9109876543',notes:'Corner plot',date:'2024-12-18'}, {id:10,type:'flat',society:'Shivam Residency',village:'Dudulgaon',area:750,shopName:'',price:4200000,ry:336000,contact:'Ramesh Pawar',mobile:'8998765432',notes:'2BHK near school',date:'2024-10-05'}, {id:11,type:'flat',society:'Laxmi Heights',village:'Dudulgaon',area:550,shopName:'',price:3000000,ry:240000,contact:'Sunita Gaikwad',mobile:'8887654321',notes:'1BHK lift',date:'2024-11-20'}, {id:12,type:'flat',society:'Krishna Towers',village:'Dudulgaon',area:950,shopName:'',price:5600000,ry:450000,contact:'Vikas Bhosale',mobile:'8776543210',notes:'2BHK+study',date:'2025-02-01'}, {id:13,type:'shop',society:'Dudulgaon Market',village:'Dudulgaon',area:320,shopName:'Agro unit',price:4800000,ry:480000,contact:'Prakash Thorat',mobile:'8665432109',notes:'Main market',date:'2024-09-25'}, {id:14,type:'shop',society:'Village Square',village:'Dudulgaon',area:180,shopName:'Bus stop unit',price:2800000,ry:288000,contact:'Anjali Salve',mobile:'8554321098',notes:'High traffic',date:'2025-01-08'}, {id:15,type:'land',society:'',village:'Dudulgaon',area:3600,shopName:'',price:3200000,ry:200000,contact:'Hanumant Chavan',mobile:'8443210987',notes:'Near highway',date:'2024-08-15'}, {id:16,type:'land',society:'',village:'Dudulgaon',area:7200,shopName:'',price:6800000,ry:480000,contact:'Balaji Nimkar',mobile:'8332109876',notes:'Large plot',date:'2024-12-30'}, {id:17,type:'flat',society:'Samarth Residency',village:'Charoli',area:800,shopName:'',price:4800000,ry:384000,contact:'Nilesh Kulkarni',mobile:'7221098765',notes:'2BHK highway',date:'2024-10-12'}, {id:18,type:'flat',society:'Vitthal Niwas',village:'Charoli',area:600,shopName:'',price:3400000,ry:264000,contact:'Smita Waghmare',mobile:'7110987654',notes:'1BHK renovated',date:'2025-01-14'}, {id:19,type:'flat',society:'Balaji Heights',village:'Charoli',area:1200,shopName:'',price:8200000,ry:672000,contact:'Ganesh Londhe',mobile:'7009876543',notes:'3BHK club',date:'2025-02-20'}, {id:20,type:'shop',society:'Charoli Business Centre',village:'Charoli',area:450,shopName:'Hardware zone',price:7500000,ry:720000,contact:'Sandeep Raut',mobile:'6998765432',notes:'Industrial area',date:'2024-11-05'}, {id:21,type:'shop',society:'Highway Complex',village:'Charoli',area:700,shopName:'Restaurant unit',price:8500000,ry:900000,contact:'Mahesh Kadam',mobile:'6887654321',notes:'Highway facing',date:'2025-01-28'}, {id:22,type:'shop',society:'Ganesh Plaza',village:'Charoli',area:200,shopName:'Retail unit',price:3200000,ry:324000,contact:'Rohit Mane',mobile:'6776543210',notes:'Ground floor',date:'2024-12-10'}, {id:23,type:'land',society:'',village:'Charoli',area:5000,shopName:'',price:5500000,ry:360000,contact:'Bhushan Dhole',mobile:'6665432109',notes:'Prime location',date:'2024-09-01'}, {id:24,type:'land',society:'',village:'Charoli',area:9600,shopName:'',price:11000000,ry:780000,contact:'Santosh Kamble',mobile:'6554321098',notes:'Industrial zone',date:'2025-02-08'} ];
+    
+    // Property data
+    const props = [ 
+      {id:1,type:'flat',society:'Sai Residency',village:'Moshi',area:850,shopName:'',price:5200000,ry:432000,contact:'Rajesh Patil',mobile:'9876543210',notes:'2BHK, 2nd floor, covered parking',date:'2024-11-10'}, 
+      {id:2,type:'flat',society:'Ganesh Heights',village:'Moshi',area:650,shopName:'',price:3800000,ry:288000,contact:'Suresh Kale',mobile:'9765432109',notes:'1BHK, near market',date:'2024-12-01'}, 
+      {id:3,type:'flat',society:'Om Sai Park',village:'Moshi',area:1100,shopName:'',price:7500000,ry:600000,contact:'Priya Sharma',mobile:'9654321098',notes:'3BHK terrace',date:'2025-01-05'}, 
+      {id:4,type:'flat',society:'Shubham Towers',village:'Moshi',area:720,shopName:'',price:4500000,ry:360000,contact:'Amit Deshpande',mobile:'9543218760',notes:'2BHK near highway',date:'2025-02-12'}, 
+      {id:5,type:'shop',society:'Moshi Commercial Hub',village:'Moshi',area:400,shopName:'Corner Unit',price:8500000,ry:840000,contact:'Mohan Desai',mobile:'9543210987',notes:'Corner shop',date:'2024-10-20'}, 
+      {id:6,type:'shop',society:'Shree Complex',village:'Moshi',area:250,shopName:'Main Road Unit',price:5200000,ry:504000,contact:'Sanjay Yadav',mobile:'9432109876',notes:'Ground floor',date:'2024-11-15'}, 
+      {id:7,type:'shop',society:'New Market Plaza',village:'Moshi',area:600,shopName:'Medical Zone',price:12000000,ry:1200000,contact:'Kavita Joshi',mobile:'9321098765',notes:'Near hospital',date:'2025-01-22'}, 
+      {id:8,type:'land',society:'',village:'Moshi',area:2400,shopName:'',price:3600000,ry:240000,contact:'Anil Naik',mobile:'9210987654',notes:'NA plot',date:'2024-09-10'}, 
+      {id:9,type:'land',society:'',village:'Moshi',area:4800,shopName:'',price:7200000,ry:480000,contact:'Deepak More',mobile:'9109876543',notes:'Corner plot',date:'2024-12-18'}, 
+      {id:10,type:'flat',society:'Shivam Residency',village:'Dudulgaon',area:750,shopName:'',price:4200000,ry:336000,contact:'Ramesh Pawar',mobile:'8998765432',notes:'2BHK near school',date:'2024-10-05'}, 
+      {id:11,type:'flat',society:'Laxmi Heights',village:'Dudulgaon',area:550,shopName:'',price:3000000,ry:240000,contact:'Sunita Gaikwad',mobile:'8887654321',notes:'1BHK lift',date:'2024-11-20'}, 
+      {id:12,type:'flat',society:'Krishna Towers',village:'Dudulgaon',area:950,shopName:'',price:5600000,ry:450000,contact:'Vikas Bhosale',mobile:'8776543210',notes:'2BHK+study',date:'2025-02-01'}, 
+      {id:13,type:'shop',society:'Dudulgaon Market',village:'Dudulgaon',area:320,shopName:'Agro unit',price:4800000,ry:480000,contact:'Prakash Thorat',mobile:'8665432109',notes:'Main market',date:'2024-09-25'}, 
+      {id:14,type:'shop',society:'Village Square',village:'Dudulgaon',area:180,shopName:'Bus stop unit',price:2800000,ry:288000,contact:'Anjali Salve',mobile:'8554321098',notes:'High traffic',date:'2025-01-08'}, 
+      {id:15,type:'land',society:'',village:'Dudulgaon',area:3600,shopName:'',price:3200000,ry:200000,contact:'Hanumant Chavan',mobile:'8443210987',notes:'Near highway',date:'2024-08-15'}, 
+      {id:16,type:'land',society:'',village:'Dudulgaon',area:7200,shopName:'',price:6800000,ry:480000,contact:'Balaji Nimkar',mobile:'8332109876',notes:'Large plot',date:'2024-12-30'}, 
+      {id:17,type:'flat',society:'Samarth Residency',village:'Charoli',area:800,shopName:'',price:4800000,ry:384000,contact:'Nilesh Kulkarni',mobile:'7221098765',notes:'2BHK highway',date:'2024-10-12'}, 
+      {id:18,type:'flat',society:'Vitthal Niwas',village:'Charoli',area:600,shopName:'',price:3400000,ry:264000,contact:'Smita Waghmare',mobile:'7110987654',notes:'1BHK renovated',date:'2025-01-14'}, 
+      {id:19,type:'flat',society:'Balaji Heights',village:'Charoli',area:1200,shopName:'',price:8200000,ry:672000,contact:'Ganesh Londhe',mobile:'7009876543',notes:'3BHK club',date:'2025-02-20'}, 
+      {id:20,type:'shop',society:'Charoli Business Centre',village:'Charoli',area:450,shopName:'Hardware zone',price:7500000,ry:720000,contact:'Sandeep Raut',mobile:'6998765432',notes:'Industrial area',date:'2024-11-05'}, 
+      {id:21,type:'shop',society:'Highway Complex',village:'Charoli',area:700,shopName:'Restaurant unit',price:8500000,ry:900000,contact:'Mahesh Kadam',mobile:'6887654321',notes:'Highway facing',date:'2025-01-28'}, 
+      {id:22,type:'shop',society:'Ganesh Plaza',village:'Charoli',area:200,shopName:'Retail unit',price:3200000,ry:324000,contact:'Rohit Mane',mobile:'6776543210',notes:'Ground floor',date:'2024-12-10'}, 
+      {id:23,type:'land',society:'',village:'Charoli',area:5000,shopName:'',price:5500000,ry:360000,contact:'Bhushan Dhole',mobile:'6665432109',notes:'Prime location',date:'2024-09-01'}, 
+      {id:24,type:'land',society:'',village:'Charoli',area:9600,shopName:'',price:11000000,ry:780000,contact:'Santosh Kamble',mobile:'6554321098',notes:'Industrial zone',date:'2025-02-08'} 
+    ];
     let allProps = [...props];
-    let customers = [ {id:1,name:'Akash Patil',mobile:'9912345678',family:'Family of 3',village:'Moshi',type:'Flat',demand:'2BHK near school',budget:'50,00,000',area:'700-900',date:'2025-01-10',status:'New'}, {id:2,name:'Pooja Sharma',mobile:'9823456789',family:'Working couple',village:'Dudulgaon',type:'Shop',demand:'Small shop for salon',budget:'30,00,000',area:'150-250',date:'2025-01-22',status:'Follow-up'}, {id:3,name:'Ravi Jadhav',mobile:'9734567890',family:'Family of 5',village:'Charoli',type:'Open Land',demand:'Plot for bungalow',budget:'60,00,000',area:'3000+',date:'2025-02-05',status:'New'} ];
-    let nid=25, ncid=4, ctab='flat', svil='All', isAdmin=false, admt='flat';
+    let customers = [
+      {id:1,name:'Akash Patil',mobile:'9912345678',family:'Family of 3',village:'Moshi',type:'Flat',demand:'2BHK near school, ground/1st floor preferred',budget:'50,00,000',area:'700-900',date:'2025-01-10',status:'New'},
+      {id:2,name:'Pooja Sharma',mobile:'9823456789',family:'Working couple',village:'Dudulgaon',type:'Shop',demand:'Small shop for boutique or salon',budget:'30,00,000',area:'150-250',date:'2025-01-22',status:'Follow-up'},
+      {id:3,name:'Ravi Jadhav',mobile:'9734567890',family:'Family of 5',village:'Charoli',type:'Open Land',demand:'Plot for bungalow construction, need road access',budget:'60,00,000',area:'3000+',date:'2025-02-05',status:'New'}
+    ];
+    let nid = 25, ncid = 4, ctab = 'flat', svil = 'All', isAdmin = false, admt = 'flat';
+
+    // Utility functions
     const fmt = n => n>=10000000 ? '₹'+(n/10000000).toFixed(2)+' Cr' : n>=100000 ? '₹'+(n/100000).toFixed(1)+' L' : '₹'+n.toLocaleString();
     const roi = p => p.ry && p.price ? ((p.ry/p.price)*100).toFixed(1) : '–';
     const pyrs = p => p.ry && p.price ? (p.price/p.ry).toFixed(1) : '–';
     const initials = n => n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
 
-    window.goPage = (p) => { document.querySelectorAll('.page').forEach(x=>x.classList.remove('active')); document.getElementById('page-'+p).classList.add('active'); window.scrollTo(0,0); if(p==='properties') renderGrid(); if(p==='admin' && isAdmin) { refreshStats(); asc('ov'); } };
+    // Time update function
+    function updateDateTime() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+      const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '-');
+      document.getElementById('currentTime').textContent = timeStr;
+      document.getElementById('currentDate').textContent = dateStr;
+    }
+    setInterval(updateDateTime, 1000);
+
+    // Page navigation
+    window.goPage = (p) => { 
+      document.querySelectorAll('.page').forEach(x=>x.classList.remove('active')); 
+      document.getElementById('page-'+p).classList.add('active'); 
+      window.scrollTo(0,0); 
+      if(p==='properties') renderGrid(); 
+      if(p==='admin' && isAdmin) { refreshStats(); asc('ov'); }
+      if(p==='adminLogin' && isAdmin) { goPage('admin'); }
+    };
+    
     window.pickV = (el) => { document.querySelectorAll('.vpill').forEach(x=>x.classList.remove('on')); el.classList.add('on'); svil = el.dataset.v; };
     window.browseP = () => { document.getElementById('fVil').value = svil; goPage('properties'); };
     window.setTab = (t) => { ctab = t; ['flat','shop','land'].forEach(x=>{ let b=document.getElementById('tb-'+x); if(b) b.className='tab'+(x===t?' t'+t.charAt(0):''); }); renderGrid(); };
-    window.renderGrid = () => { /* full original renderGrid */ 
+    
+    window.renderGrid = () => { 
       const vil = document.getElementById('fVil').value;
       const q = document.getElementById('fSrc').value.toLowerCase();
       const sort = document.getElementById('fSort').value;
@@ -1371,26 +1569,333 @@
       document.getElementById('gridCnt').innerText = list.length + ' listing' + (list.length!==1?'s':'');
       const g = document.getElementById('pgrid');
       if(!list.length) { g.innerHTML = `<div class="empty-state" style="grid-column:1/-1; text-align:center; padding:5rem;"><i class="fas fa-search" style="font-size:4rem; opacity:0.3;"></i><h3>No listings found</h3></div>`; return; }
-      g.innerHTML = list.map((p,i) => { const title = p.type==='shop' ? (p.shopName||p.society) : p.type==='land' ? 'Open plot – '+p.area.toLocaleString()+' sq.ft' : p.society; const sub = p.type==='land' ? p.village : p.village+(p.society?' · '+p.society:''); const r = roi(p); const img = getPropImg(p.type, p.id); return `<div class="pcard" style="animation-delay:${i*0.05}s" onclick="openModal(${p.id})"><div class="pcimg"><img src="${img}" alt="${title}" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800'"><div class="pbadges"><span class="pb pb-${p.type}">${p.type==='flat'?'Flat':p.type==='shop'?'Shop':'Land'}</span><span class="pb pb-sale">For sale</span></div><span class="pb pb-vil" style="position:absolute; bottom:14px; right:14px;">${p.village}</span></div><div class="pcbody"><div class="pc-title">${title}</div><div class="pc-sub"><i class="fas fa-map-marker-alt"></i> ${sub}</div><div class="pc-specs"><span class="spec"><i class="fas fa-vector-square"></i> <strong>${p.area.toLocaleString()} sq.ft</strong></span></div><div class="pc-price-row"><div class="sale-price">${fmt(p.price)}<small>Sale price</small></div><div class="roi-col"><span class="roi-pct">${r}%</span><span class="roi-lbl">ROI / yr</span></div></div><div class="pc-owner"><div class="owner-av">${initials(p.contact)}</div><div class="owner-info"><strong>${p.contact}</strong><span><i class="fas fa-phone-alt"></i> ${p.mobile}</span></div></div></div></div>`; }).join('');
+      g.innerHTML = list.map((p,i) => { 
+        const title = p.type==='shop' ? (p.shopName||p.society) : p.type==='land' ? 'Open plot – '+p.area.toLocaleString()+' sq.ft' : p.society; 
+        const sub = p.type==='land' ? p.village : p.village+(p.society?' · '+p.society:''); 
+        const r = roi(p); 
+        const img = getPropImg(p.type, p.id); 
+        return `<div class="pcard" style="animation-delay:${i*0.05}s" onclick="openModal(${p.id})"><div class="pcimg"><img src="${img}" alt="${title}" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800'"><div class="pbadges"><span class="pb pb-${p.type}">${p.type==='flat'?'Flat':p.type==='shop'?'Shop':'Land'}</span><span class="pb pb-sale">For sale</span></div><span class="pb pb-vil" style="position:absolute; bottom:14px; right:14px;">${p.village}</span></div><div class="pcbody"><div class="pc-title">${title}</div><div class="pc-sub"><i class="fas fa-map-marker-alt"></i> ${sub}</div><div class="pc-specs"><span class="spec"><i class="fas fa-vector-square"></i> <strong>${p.area.toLocaleString()} sq.ft</strong></span></div><div class="pc-price-row"><div class="sale-price">${fmt(p.price)}<small>Sale price</small></div><div class="roi-col"><span class="roi-pct">${r}%</span><span class="roi-lbl">ROI / yr</span></div></div><div class="pc-owner"><div class="owner-av">${initials(p.contact)}</div><div class="owner-info"><strong>${p.contact}</strong><span><i class="fas fa-phone-alt"></i> ${p.mobile}</span></div></div></div></div>`; 
+      }).join('');
     };
-    window.openModal = (id) => { /* full original */ const p=allProps.find(x=>x.id===id); if(!p) return; const img=getPropImg(p.type,p.id); const title=p.type==='shop'?(p.shopName||p.society):p.type==='land'?'Open plot · '+p.village:p.society; const r=roi(p); const rm=p.ry?Math.round(p.ry/12):0; document.getElementById('modalBox').innerHTML=`<div class="mhero"><img src="${img}"><button class="mclosebtn" onclick="closeModal()"><i class="fas fa-times"></i></button><div style="position:absolute; top:22px; left:22px; display:flex; gap:10px;"><span class="pb pb-${p.type}">${p.type}</span><span class="pb pb-sale">For sale</span><span class="pb pb-vil">${p.village}</span></div></div><div class="mbody"><div class="m-title">${title}</div><div class="m-loc"><i class="fas fa-map-marker-alt"></i> ${p.village}${p.society?' · '+p.society:''}</div><div class="mgrid"><div class="mi"><div class="mi-lbl">Sale price</div><div class="mi-val">${fmt(p.price)}</div></div><div class="mi"><div class="mi-lbl">Area</div><div class="mi-val">${p.area} sq.ft</div></div></div>${p.notes?`<div style="background:var(--bg-cream); padding:1.2rem; border-radius:22px; margin-bottom:1.5rem;"><i class="fas fa-info-circle"></i> ${p.notes}</div>`:''}<div class="roi-sec"><h4><i class="fas fa-chart-pie"></i> investment analysis</h4><div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem;"><div><strong style="font-size:1.6rem;">${r}%</strong><span>annual ROI</span></div><div><strong style="font-size:1.6rem;">${rm*12? (p.price/(rm*12)).toFixed(1):'–'}</strong><span>payback yrs</span></div><div><strong style="font-size:1.6rem;">₹${rm.toLocaleString()}</strong><span>est. rent/month</span></div></div></div><div class="mowner" style="display:flex; align-items:center; gap:1.5rem; background:var(--bg-cream); border-radius:30px; padding:1.2rem;"><div class="owner-av" style="width:60px; height:60px;">${initials(p.contact)}</div><div><strong style="font-size:1.2rem;">${p.contact}</strong><div><i class="fas fa-phone-alt"></i> ${p.mobile}</div></div></div><div style="display:flex; gap:1rem; margin-top:1.5rem;"><button class="btn btn-ol" onclick="closeModal()"><i class="fas fa-arrow-left"></i> Back</button><button class="btn btn-am" onclick="alert('Call ${p.mobile}')"><i class="fas fa-headset"></i> Contact seller</button></div></div>`; document.getElementById('propModal').classList.add('open'); };
+
+    window.openModal = (id) => { 
+      const p=allProps.find(x=>x.id===id); if(!p) return; 
+      const img=getPropImg(p.type,p.id); 
+      const title=p.type==='shop'?(p.shopName||p.society):p.type==='land'?'Open plot · '+p.village:p.society; 
+      const r=roi(p); const rm=p.ry?Math.round(p.ry/12):0; 
+      document.getElementById('modalBox').innerHTML=`<div class="mhero"><img src="${img}"><button class="mclosebtn" onclick="closeModal()"><i class="fas fa-times"></i></button><div style="position:absolute; top:22px; left:22px; display:flex; gap:10px;"><span class="pb pb-${p.type}">${p.type}</span><span class="pb pb-sale">For sale</span><span class="pb pb-vil">${p.village}</span></div></div><div class="mbody"><div class="m-title">${title}</div><div class="m-loc"><i class="fas fa-map-marker-alt"></i> ${p.village}${p.society?' · '+p.society:''}</div><div class="mgrid"><div class="mi"><div class="mi-lbl">Sale price</div><div class="mi-val">${fmt(p.price)}</div></div><div class="mi"><div class="mi-lbl">Area</div><div class="mi-val">${p.area} sq.ft</div></div></div>${p.notes?`<div style="background:var(--bg-cream); padding:1.2rem; border-radius:22px; margin-bottom:1.5rem;"><i class="fas fa-info-circle"></i> ${p.notes}</div>`:''}<div class="roi-sec"><h4><i class="fas fa-chart-pie"></i> investment analysis</h4><div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem;"><div><strong style="font-size:1.6rem;">${r}%</strong><span>annual ROI</span></div><div><strong style="font-size:1.6rem;">${rm*12? (p.price/(rm*12)).toFixed(1):'–'}</strong><span>payback yrs</span></div><div><strong style="font-size:1.6rem;">₹${rm.toLocaleString()}</strong><span>est. rent/month</span></div></div></div><div class="mowner" style="display:flex; align-items:center; gap:1.5rem; background:var(--bg-cream); border-radius:30px; padding:1.2rem;"><div class="owner-av" style="width:60px; height:60px;">${initials(p.contact)}</div><div><strong style="font-size:1.2rem;">${p.contact}</strong><div><i class="fas fa-phone-alt"></i> ${p.mobile}</div></div></div><div style="display:flex; gap:1rem; margin-top:1.5rem;"><button class="btn btn-ol" onclick="closeModal()"><i class="fas fa-arrow-left"></i> Back</button><button class="btn btn-am" onclick="alert('Call ${p.mobile}')"><i class="fas fa-headset"></i> Contact seller</button></div></div>`; 
+      document.getElementById('propModal').classList.add('open'); 
+    };
+    
     window.closeModal = () => document.getElementById('propModal').classList.remove('open');
-    window.refreshStats = () => { document.getElementById('at-tot').textContent = allProps.length; document.getElementById('at-fl').textContent = allProps.filter(p=>p.type==='flat').length; document.getElementById('at-sh').textContent = allProps.filter(p=>p.type==='shop').length; document.getElementById('at-ln').textContent = allProps.filter(p=>p.type==='land').length; document.getElementById('at-cu').textContent = customers.length; document.getElementById('hs-f').textContent = allProps.filter(p=>p.type==='flat').length; document.getElementById('hs-s').textContent = allProps.filter(p=>p.type==='shop').length; document.getElementById('hs-l').textContent = allProps.filter(p=>p.type==='land').length; };
-    window.renderOvTb = () => { document.getElementById('ov-tb').innerHTML = [...allProps].reverse().slice(0,8).map(p=>`<tr><td><strong>${p.society||'Open Plot'}</strong></td><td><span class="pb pb-${p.type}" style="font-size:.68rem;">${p.type}</span></td><td>${p.village}</td><td>${fmt(p.price)}</td><td>${roi(p)}%</td><td>${p.contact}</td></tr>`).join(''); };
-    window.asc = (s) => { ['ov','add','lst','cst'].forEach(x=>{ document.getElementById('as-'+x).style.display = x===s?'block':'none'; document.getElementById('ai-'+x).classList.toggle('on',x===s); }); if(s==='ov'){ refreshStats(); renderOvTb(); } if(s==='lst') renderLstTb?.(); if(s==='cst') renderCstTb?.(); };
-    window.doLogin = () => { if(document.getElementById('lUsr').value==='admin' && document.getElementById('lPwd').value==='123456'){ isAdmin=true; document.getElementById('admBtn').innerHTML='<i class="fas fa-tachometer-alt"></i> Dashboard'; document.getElementById('lErr').style.display='none'; goPage('admin'); } else { document.getElementById('lErr').style.display='block'; } };
-    window.doLogout = () => { isAdmin=false; document.getElementById('admBtn').innerHTML='⚙️ Admin'; goPage('home'); };
-    window.submitInq = () => { alert('Inquiry sent (demo)'); };
-    window.selT = (t) => { admt=t; const cls={flat:'sf',shop:'ss',land:'sl'}; ['flat','shop','land'].forEach(x=>{ let el=document.getElementById('ts-'+x); if(el) el.className='tsel'+(x===t?' '+cls[x]:''); }); if(document.getElementById('snGrp')) document.getElementById('snGrp').style.display=t==='shop'?'block':'none'; };
-    window.addProp = () => { alert('Add property demo'); };
-    window.delProp = (id) => { if(!confirm('Delete?')) return; const i=allProps.findIndex(p=>p.id===id); allProps.splice(i,1); renderLstTb?.(); refreshStats(); showToast('Removed','ok'); };
-    window.delCust = (id) => { if(!confirm('Delete?')) return; const i=customers.findIndex(c=>c.id===id); customers.splice(i,1); renderCstTb?.(); refreshStats(); showToast('Removed','ok'); };
-    window.showToast = (msg,type='ok') => { const t=document.getElementById('toast'); t.textContent=msg; t.className='toast toast-'+type+' show'; setTimeout(()=>t.classList.remove('show'),3200); };
-    window.cycleStatus = (id) => { const c=customers.find(x=>x.id===id); if(!c) return; const cyc=['New','Follow-up','Closed']; const idx=cyc.indexOf(c.status||'New'); c.status=cyc[(idx+1)%cyc.length]; renderCstTb?.(); refreshStats(); };
-    window.renderCstTb = () => { /* minimal for demo */ const cont = document.getElementById('cst-cards'); if(cont) cont.innerHTML = customers.map(c=>`<div class="cust-card">${c.name}</div>`).join(''); };
-    window.renderLstTb = () => { /* stub */ };
+    
+    window.refreshStats = () => { 
+      document.getElementById('at-tot').textContent = allProps.length; 
+      document.getElementById('at-fl').textContent = allProps.filter(p=>p.type==='flat').length; 
+      document.getElementById('at-sh').textContent = allProps.filter(p=>p.type==='shop').length; 
+      document.getElementById('at-ln').textContent = allProps.filter(p=>p.type==='land').length; 
+      document.getElementById('at-cu').textContent = customers.length; 
+      document.getElementById('hs-f').textContent = allProps.filter(p=>p.type==='flat').length; 
+      document.getElementById('hs-s').textContent = allProps.filter(p=>p.type==='shop').length; 
+      document.getElementById('hs-l').textContent = allProps.filter(p=>p.type==='land').length; 
+      document.getElementById('lstCnt').textContent = allProps.length + ' properties';
+      document.getElementById('cstCnt').textContent = customers.length + ' inquiries';
+    };
+    
+    window.renderOvTb = () => { 
+      document.getElementById('ov-tb').innerHTML = [...allProps].reverse().slice(0,8).map(p=>`<tr><td><strong>${p.society||'Open Plot'}</strong></td><td><span class="pb pb-${p.type}" style="font-size:.68rem;">${p.type}</span></td><td>${p.village}</td><td>${fmt(p.price)}</td><td>${roi(p)}%</td><td>${p.contact}</td></tr>`).join(''); 
+    };
+    
+    window.renderLstTb = () => {
+      document.getElementById('lst-tb').innerHTML = allProps.map(p=>`<tr><td><strong>${p.society||'Open Plot'}</strong></td><td><span class="pb pb-${p.type}" style="font-size:.68rem;">${p.type}</span></td><td>${p.village}</td><td>${p.area.toLocaleString()} sq.ft</td><td>${fmt(p.price)}</td><td>${roi(p)}%</td><td>${p.contact}<br><small>${p.mobile}</small></td><td><button class="del-btn" onclick="delProp(${p.id})"><i class="fas fa-trash"></i> Delete</button></td></tr>`).join('');
+    };
+    
+    window.renderCstTb = () => {
+      const fvil = document.getElementById('cstFVil')?.value || '';
+      const ftyp = document.getElementById('cstFTyp')?.value || '';
+      const fsts = document.getElementById('cstFSts')?.value || '';
+      const fsrc = (document.getElementById('cstFSrc')?.value || '').toLowerCase();
+      
+      let list = customers.filter(c => {
+        return (!fvil || c.village === fvil || (fvil === '')) &&
+               (!ftyp || c.type === ftyp || (ftyp === '')) &&
+               (!fsts || c.status === fsts || (fsts === '')) &&
+               (!fsrc || c.name.toLowerCase().includes(fsrc) || c.mobile.includes(fsrc));
+      });
+      
+      document.getElementById('cstCnt').textContent = list.length + ' inquiries';
+      const container = document.getElementById('cst-cards');
+      if (!container) return;
+      
+      if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state" style="grid-column:1/-1; text-align:center; padding:4rem;"><i class="fas fa-users" style="font-size:4rem; opacity:0.3;"></i><h3>No inquiries found</h3></div>';
+        return;
+      }
+      
+      container.innerHTML = list.map(c => {
+        const st = c.status || 'New';
+        const stCls = { New: 'st-new', 'Follow-up': 'st-follow', Closed: 'st-closed' };
+        const ini = initials(c.name);
+        return `<div class="cust-card" onclick="openInqModal(${c.id})">
+          <div class="cust-card-top" style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:1rem;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="owner-av" style="width:48px; height:48px;">${ini}</div>
+              <div><strong style="font-size:1.1rem;">${c.name}</strong><div style="font-size:0.8rem; color:var(--muted);">📅 ${c.date}</div></div>
+            </div>
+            <button class="status-badge ${stCls[st] || 'st-new'}" onclick="event.stopPropagation();cycleStatus(${c.id})">${st}</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:1rem;">
+            <div style="background:var(--bg-cream); padding:8px; border-radius:12px;"><span style="font-size:0.7rem; color:var(--muted);">📞 Mobile</span><div style="font-weight:600;">${c.mobile}</div></div>
+            <div style="background:var(--bg-cream); padding:8px; border-radius:12px;"><span style="font-size:0.7rem; color:var(--muted);">📍 Village</span><div style="font-weight:600;">${c.village}</div></div>
+            <div style="background:var(--bg-cream); padding:8px; border-radius:12px;"><span style="font-size:0.7rem; color:var(--muted);">🏘️ Type</span><div style="font-weight:600;">${c.type}</div></div>
+            <div style="background:var(--bg-cream); padding:8px; border-radius:12px;"><span style="font-size:0.7rem; color:var(--muted);">💰 Budget</span><div style="font-weight:600;">${c.budget || 'Not specified'}</div></div>
+          </div>
+          ${c.demand ? `<div style="background:var(--bg-cream); padding:0.8rem; border-radius:12px; margin-bottom:1rem; border-left:3px solid var(--accent-deep);"><i class="fas fa-quote-left" style="color:var(--accent-deep); opacity:0.5;"></i> ${c.demand.substring(0,80)}${c.demand.length>80?'...':''}</div>` : ''}
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-dk" style="flex:1; padding:8px;" onclick="event.stopPropagation();openInqModal(${c.id})"><i class="fas fa-eye"></i> View</button>
+            <button class="btn btn-ol" style="flex:1; padding:8px;" onclick="event.stopPropagation();alert('Call: ${c.mobile}')"><i class="fas fa-phone"></i> Call</button>
+          </div>
+        </div>`;
+      }).join('');
+    };
+    
+    window.asc = (s) => { 
+      ['ov','add','lst','cst'].forEach(x=>{ 
+        document.getElementById('as-'+x).style.display = x===s?'block':'none'; 
+        document.getElementById('ai-'+x).classList.toggle('on',x===s); 
+      }); 
+      if(s==='ov'){ refreshStats(); renderOvTb(); } 
+      if(s==='lst'){ renderLstTb(); } 
+      if(s==='cst'){ renderCstTb(); } 
+    };
+    
+    window.doLogin = () => { 
+      if(document.getElementById('lUsr').value==='admin' && document.getElementById('lPwd').value==='123456'){ 
+        isAdmin=true; 
+        document.getElementById('admBtn').innerHTML='<i class="fas fa-tachometer-alt"></i> Dashboard'; 
+        document.getElementById('lErr').style.display='none'; 
+        goPage('admin'); 
+      } else { 
+        document.getElementById('lErr').style.display='block'; 
+      } 
+    };
+    
+    window.doLogout = () => { 
+      isAdmin=false; 
+      document.getElementById('admBtn').innerHTML='⚙️ Admin'; 
+      goPage('home'); 
+    };
+    
+    window.submitInq = () => {
+      const nm = document.getElementById('iNm').value.trim();
+      const mb = document.getElementById('iMob').value.trim();
+      const vl = document.getElementById('iVil').value;
+      const err = document.getElementById('inqErr');
+      
+      if (!nm || !mb || !vl) {
+        err.textContent = 'Please fill Name, Mobile & Village.';
+        err.style.display = 'block';
+        return;
+      }
+      if (!/^\d{10}$/.test(mb)) {
+        err.textContent = 'Enter a valid 10-digit mobile number.';
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      
+      const fam = document.getElementById('iFam').value;
+      const typ = document.getElementById('iTyp').value || 'Any';
+      const demand = document.getElementById('iDem').value;
+      const budget = document.getElementById('iBdg').value;
+      const area = document.getElementById('iArea').value;
+      const today = new Date().toISOString().split('T')[0];
+      
+      customers.push({
+        id: ncid++,
+        name: nm,
+        mobile: mb,
+        family: fam,
+        village: vl,
+        type: typ,
+        demand: demand,
+        budget: budget,
+        area: area,
+        date: today,
+        status: 'New'
+      });
+      
+      document.getElementById('iNm').value = '';
+      document.getElementById('iMob').value = '';
+      document.getElementById('iFam').value = '';
+      document.getElementById('iVil').value = '';
+      document.getElementById('iTyp').value = '';
+      document.getElementById('iDem').value = '';
+      document.getElementById('iBdg').value = '';
+      document.getElementById('iArea').value = '';
+      
+      showToast('✅ Enquiry sent! We will contact you soon.', 'ok');
+      
+      if (isAdmin) {
+        renderCstTb();
+        refreshStats();
+      }
+      
+      setTimeout(() => goPage('home'), 2000);
+    };
+    
+    window.selT = (t) => { 
+      admt = t; 
+      const cls = {flat:'sf', shop:'ss', land:'sl'}; 
+      ['flat','shop','land'].forEach(x=>{ 
+        let el = document.getElementById('ts-'+x); 
+        if(el) el.className = 'tsel' + (x===t ? ' '+cls[x] : ''); 
+      }); 
+      if(document.getElementById('snGrp')) document.getElementById('snGrp').style.display = t==='shop'?'block':'none'; 
+    };
+    
+    window.addProp = () => { 
+      const s = document.getElementById('aS')?.value.trim();
+      const v = document.getElementById('aV')?.value;
+      const a = parseInt(document.getElementById('aA')?.value);
+      const pr = parseInt(document.getElementById('aPr')?.value);
+      const ct = document.getElementById('aCt')?.value.trim();
+      
+      if (!s || !v || !a || !pr || !ct) {
+        showToast('⚠️ Fill all required fields', 'err');
+        return;
+      }
+      
+      allProps.push({
+        id: nid++,
+        type: admt,
+        society: s,
+        village: v,
+        area: a,
+        shopName: document.getElementById('aSN')?.value || '',
+        price: pr,
+        ry: parseInt(document.getElementById('aRY')?.value) || 0,
+        contact: ct,
+        mobile: document.getElementById('aMb')?.value || '',
+        notes: document.getElementById('aNt')?.value || '',
+        date: new Date().toISOString().split('T')[0]
+      });
+      
+      ['aS','aA','aSN','aPr','aRY','aCt','aMb','aNt'].forEach(x => {
+        let el = document.getElementById(x);
+        if (el) el.value = '';
+      });
+      if (document.getElementById('aV')) document.getElementById('aV').value = '';
+      
+      refreshStats();
+      showToast('✅ Property published!', 'ok');
+      asc('lst');
+    };
+    
+    window.delProp = (id) => { 
+      if(!confirm('Delete this property listing?')) return; 
+      const i = allProps.findIndex(p => p.id === id); 
+      allProps.splice(i, 1); 
+      renderLstTb(); 
+      refreshStats(); 
+      showToast('🗑️ Listing removed', 'ok'); 
+    };
+    
+    window.delCust = (id) => { 
+      if(!confirm('Delete this inquiry?')) return; 
+      const i = customers.findIndex(c => c.id === id); 
+      customers.splice(i, 1); 
+      renderCstTb(); 
+      refreshStats(); 
+      showToast('🗑️ Inquiry removed', 'ok'); 
+    };
+    
+    window.cycleStatus = (id) => { 
+      const c = customers.find(x => x.id === id); 
+      if(!c) return; 
+      const cycle = ['New', 'Follow-up', 'Closed']; 
+      const idx = cycle.indexOf(c.status || 'New'); 
+      c.status = cycle[(idx + 1) % cycle.length]; 
+      renderCstTb(); 
+      refreshStats(); 
+      showToast(`Status changed to ${c.status}`, 'ok'); 
+    };
+    
+    window.openInqModal = (id) => {
+      const c = customers.find(x => x.id === id);
+      if (!c) return;
+      
+      const matched = allProps.filter(p => {
+        const typeMatch = !c.type || c.type === 'Any' || 
+          (c.type.toLowerCase().includes('flat') && p.type === 'flat') ||
+          (c.type.toLowerCase().includes('shop') && p.type === 'shop') ||
+          (c.type.toLowerCase().includes('land') && p.type === 'land');
+        const vilMatch = !c.village || c.village === 'Any' || p.village === c.village;
+        return typeMatch && vilMatch;
+      }).slice(0, 4);
+      
+      const ico = { flat: '🏢', shop: '🏪', land: '🌿' };
+      
+      document.getElementById('inqModalBox').innerHTML = `
+        <div style="background:linear-gradient(135deg,var(--ink),var(--ink-2)); border-radius:48px 48px 0 0; padding:2rem; position:relative;">
+          <button class="mclosebtn" onclick="closeInqModal()" style="background:rgba(255,255,255,0.2); color:#fff;">✕</button>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div style="width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg,var(--accent-deep),var(--accent-glow)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:700;">${initials(c.name)}</div>
+            <div><h3 style="color:#fff; font-size:1.8rem;">${c.name}</h3><p style="color:rgba(255,255,255,0.6);">#INQ-${String(c.id).padStart(3,'0')} · ${c.date}</p></div>
+            <span class="status-badge ${c.status === 'New' ? 'st-new' : c.status === 'Follow-up' ? 'st-follow' : 'st-closed'}" style="margin-left:auto;">${c.status}</span>
+          </div>
+        </div>
+        <div class="mbody">
+          <div style="background:var(--bg-cream); border-radius:20px; padding:1.5rem; margin-bottom:1.5rem;">
+            <h4 style="margin-bottom:1rem;">📞 Contact</h4>
+            <p><strong>Mobile:</strong> ${c.mobile}</p>
+            <p><strong>Family:</strong> ${c.family || 'Not provided'}</p>
+          </div>
+          <div style="background:var(--bg-cream); border-radius:20px; padding:1.5rem; margin-bottom:1.5rem;">
+            <h4 style="margin-bottom:1rem;">📋 Requirement</h4>
+            <p><strong>Village:</strong> ${c.village}</p>
+            <p><strong>Type:</strong> ${c.type}</p>
+            <p><strong>Budget:</strong> ₹${c.budget || 'Not specified'}</p>
+            <p><strong>Area:</strong> ${c.area || 'Not specified'} sq.ft</p>
+            ${c.demand ? `<p><strong>Details:</strong> ${c.demand}</p>` : ''}
+          </div>
+          ${matched.length ? `
+          <div style="margin-bottom:1.5rem;">
+            <h4>🏆 Matching Properties (${matched.length})</h4>
+            ${matched.map(p => `
+              <div class="matched-prop" onclick="closeInqModal();openModal(${p.id})" style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--bg-cream); border-radius:16px; margin-bottom:8px; cursor:pointer;">
+                <div style="width:40px; height:40px; border-radius:12px; background:rgba(181,124,58,0.1); display:flex; align-items:center; justify-content:center;">${ico[p.type]}</div>
+                <div><strong>${p.society || 'Open Plot'}</strong><br><small>${p.village} · ${p.area} sq.ft</small></div>
+                <div style="margin-left:auto; font-weight:700; color:var(--accent-deep);">${fmt(p.price)}</div>
+              </div>
+            `).join('')}
+          </div>` : ''}
+          <div style="display:flex; gap:12px;">
+            <button class="btn btn-am" style="flex:1;" onclick="alert('Call: ${c.mobile}')"><i class="fas fa-phone"></i> Call</button>
+            <button class="btn btn-ol" style="flex:1;" onclick="cycleStatus(${c.id}); closeInqModal();"><i class="fas fa-sync"></i> Change Status</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('inqModal').classList.add('open');
+    };
+    
+    window.closeInqModal = () => document.getElementById('inqModal').classList.remove('open');
+    
+    window.showToast = (msg, type = 'ok') => { 
+      const t = document.getElementById('toast'); 
+      t.textContent = msg; 
+      t.className = 'toast toast-' + type + ' show'; 
+      setTimeout(() => t.classList.remove('show'), 3200); 
+    };
+    
+    // Initialize
+    selT('flat');
     refreshStats();
+    renderOvTb();
+    updateDateTime();
+    
     document.getElementById('propModal')?.addEventListener('click', e => { if(e.target === document.getElementById('propModal')) closeModal(); });
+    document.getElementById('inqModal')?.addEventListener('click', e => { if(e.target === document.getElementById('inqModal')) closeInqModal(); });
   </script>
 </body>
 </html>
